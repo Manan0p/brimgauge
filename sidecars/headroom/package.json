@@ -1,0 +1,12 @@
+{
+  "name": "headroom-sidecar",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.4"
+  }
+}

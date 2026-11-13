@@ -1,0 +1,34 @@
+{
+  "models": [
+    { "match": "gemini 3.8", "window": 1048576, "compactAt": 255500 },
+    { "match": "gemini 3", "window": 1048576, "compactAt": 255500 },
+    { "match": "gemini 2.5", "window": 1048576, "compactAt": 255500 },
+    { "match": "sonnet 5.5", "window": 1000000, "compactAt": 255500 },
+    { "match": "opus 5.5", "window": 1000000, "compactAt": 255500 },
+    { "match": "sonnet 4.6", "window": 1000000, "compactAt": 255500 },
+    { "match": "opus 4.6", "window": 1000000, "compactAt": 255500 },
+    { "match": "gpt-oss", "window": 128000, "compactAt": null },
+    { "match": "gpt oss", "window": 128000, "compactAt": null }
+  ],
+  "defaultWindow": 1048576,
+  "defaultCompactAt": 255500,
+  "states": {
+    "ok": 0.6,
+    "watch": 0.8,
+    "soon": 0.92
+  },
+  "learning": {
+    "enabled": true,
+    "maxSessions": 10,
+    "manualBelowFraction": 0.9,
+    "clampFraction": 0.1
+  },
+  "paceTurns": 5,
+  "recentTurns": 8,
+  "activeGapMinutes": 10,
+  "projectionWindowMinutes": 15,
+  "titleMaxChars": 48,
+  "compactTemplate": "/compact Preserve: (1) the current task and next steps, (2) key decisions and why, (3) files created or changed, (4) open errors and failing tests, (5) constraints I stated. Drop: exploratory reads, resolved errors, verbose tool output.",
+  "brainDir": null,
+  "pollSeconds": 3
+}
