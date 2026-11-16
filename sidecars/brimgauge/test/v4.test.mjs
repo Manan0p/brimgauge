@@ -80,9 +80,20 @@ test('v4 Copy: plain active copy without forbidden phrases or decorations', () =
   // Feedback and error phrases from Section 8
   assert.ok(html.includes('Compact sent'));
   assert.ok(html.includes('Compacted'));
+  assert.ok(html.includes("Direct send isn't available here"));
   assert.ok(html.includes("Couldn't copy. Type /compact in the chat."));
   assert.ok(html.includes('Sent, but no compaction yet. Check the chat.'));
   assert.ok(html.includes('No compactions yet. The first one shows here once the context fills.'));
+});
+
+test('v4 Direct Send: loads /preload.js and configures CSP script-src self', () => {
+  const html = readFileSync(htmlPath, 'utf8');
+
+  // Verify preload script inclusion and CSP
+  assert.ok(html.includes('<script src="/preload.js"></script>'));
+  assert.match(html, /script-src\s+'self'\s+'unsafe-inline'/);
+  assert.ok(html.includes('startWatchingCompaction'));
+  assert.ok(html.includes('armCompactionWait'));
 });
 
 test('v4 Behavior: title fallback takes only first non-empty line and strips markdown heading', () => {

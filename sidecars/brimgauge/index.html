@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self' data:; connect-src 'self' http: ws:; script-src 'unsafe-inline'; img-src 'self' data:;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self' data:; connect-src 'self' http: ws:; script-src 'self' 'unsafe-inline'; img-src 'self' data:;">
   <title>Brimgauge</title>
+  <script src="/preload.js"></script>
   <style>
     @font-face {
       font-family: 'Bricolage Grotesque';
@@ -915,6 +916,8 @@
 
   <script>
     (function () {
+      console.log('Brimgauge debug:', typeof window.sidecar, Object.keys(window.sidecar || {}), typeof window.sidecar?.agent?.sendMessage);
+
       // Configuration & Cut-offs
       let configStates = { ok: 0.6, watch: 0.8, soon: 0.92 };
 
@@ -1596,14 +1599,18 @@
 
         btnCompact.disabled = true;
         let sent = false;
+        let failureMsg = '';
 
-        try {
-          if (window.sidecar?.agent?.sendMessage && typeof window.sidecar.agent.sendMessage === 'function') {
+        if (window.sidecar?.agent?.sendMessage && typeof window.sidecar.agent.sendMessage === 'function') {
+          try {
             await window.sidecar.agent.sendMessage(command, convId);
             sent = true;
+          } catch (e) {
+            console.warn('Direct sendMessage failed:', e);
+            failureMsg = e?.message ? String(e.message).slice(0, 80) : 'Direct send failed';
           }
-        } catch (e) {
-          console.warn('Direct sendMessage failed:', e);
+        } else {
+          failureMsg = "Direct send isn't available here";
         }
 
         if (sent) {
@@ -1614,16 +1621,19 @@
           // Clipboard fallback
           try {
             await navigator.clipboard.writeText(command);
-            compactFeedback.textContent = 'Copied /compact to clipboard. Paste into chat and hit Enter.';
-            compactFeedback.classList.remove('error');
-            armCompactionWait();
           } catch (err) {
-            btnCompact.disabled = false;
-            compactFeedback.textContent = "Couldn't copy. Type /compact in the chat.";
-            compactFeedback.classList.add('error');
+            console.warn("Couldn't copy. Type /compact in the chat.", err);
           }
+          compactFeedback.textContent = failureMsg;
+          compactFeedback.classList.add('error');
+          startWatchingCompaction();
         }
       });
+
+      function startWatchingCompaction() {
+        waitingForCompaction = true;
+        clearTimeout(compactionWaitTimeout);
+      }
 
       function armCompactionWait() {
         waitingForCompaction = true;

@@ -39,7 +39,7 @@ const htmlPath = join(rootDir, 'sidecars', 'brimgauge', 'index.html');
 let htmlContent = readFileSync(htmlPath, 'utf8');
 
 const styleRegex = /(<style[^>]*>)([\s\S]*?)(<\/style>)/i;
-const scriptRegex = /(<script[^>]*>)([\s\S]*?)(<\/script>)/i;
+const scriptRegex = /(<script(?![^>]*\bsrc\b)[^>]*>)([\s\S]*?)(<\/script>)/i;
 
 const styleMatch = htmlContent.match(styleRegex);
 if (styleMatch) {
