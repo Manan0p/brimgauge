@@ -13,7 +13,9 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const MAX_TRANSCRIPT_BYTES = 50 * 1024 * 1024; // 50MB
 
 function loadDefaultConfig() {
-  const cfgPath = join(__dirname, '..', 'brimgauge.config.json');
+  const localCfg = join(__dirname, 'brimgauge.config.json');
+  const parentCfg = join(__dirname, '..', 'brimgauge.config.json');
+  const cfgPath = existsSync(localCfg) ? localCfg : parentCfg;
   if (existsSync(cfgPath)) {
     try {
       return JSON.parse(readFileSync(cfgPath, 'utf8'));

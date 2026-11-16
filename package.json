@@ -1,0 +1,37 @@
+{
+  "name": "brimgauge",
+  "version": "1.0.0",
+  "description": "Context gauge for Antigravity Desktop that shows how close your session is to auto-compaction.",
+  "keywords": [
+    "antigravity",
+    "antigravity-plugin",
+    "sidecar",
+    "context",
+    "compaction",
+    "gauge",
+    "llm"
+  ],
+  "author": "Manan Lall",
+  "type": "module",
+  "bin": {
+    "brimgauge": "bin/brimgauge.mjs"
+  },
+  "files": [
+    "bin/",
+    "dist/plugin/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "npm run build",
+    "test": "node --test test/*.test.mjs sidecars/brimgauge/test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.4"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

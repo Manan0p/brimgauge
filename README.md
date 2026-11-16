@@ -29,35 +29,59 @@ When a generic gauge shows you at "24%", you are actually at 100% of what matter
 ### Requirements
 - **Antigravity Desktop 2.24.0+**
 - **Node.js 20.4+** on `PATH`
-- Zero npm dependencies
+- No other dependencies
 
-### 1. Global installation
-Clone or copy this repository into your global plugins directory:
-
-```bash
-# Windows
-git clone https://github.com/<your-username>/brimgauge.git "%USERPROFILE%\.gemini\config\plugins\brimgauge"
-
-# macOS / Linux
-git clone https://github.com/<your-username>/brimgauge.git ~/.gemini/config/plugins/brimgauge
-```
-
-### 2. Per-project installation
-Or clone into a specific workspace:
+### Install
+Install Brimgauge for all your workspaces:
 
 ```bash
-git clone https://github.com/<your-username>/brimgauge.git .agents/plugins/brimgauge
+npx brimgauge install
 ```
 
-### 3. Activate
+This installs into `~/.gemini/config/plugins/brimgauge` (on Windows, `%USERPROFILE%\.gemini\config\plugins\brimgauge`).
+
+### Install for one project only
+To install into a specific workspace instead:
+
+```bash
+npx brimgauge install --project
+```
+
+This installs into `./.agents/plugins/brimgauge` in the current folder.
+
+### Activate
 Restart Antigravity Desktop. Then in chat, click the skill link or ask the agent:
 > *"Open Brimgauge to check my context."*
+
+### Update
+To update to the latest release:
+
+```bash
+npx brimgauge@latest update
+```
+
+Updates preserve any custom edits you made to `brimgauge.config.json`.
+
+### Uninstall
+To remove the plugin:
+
+```bash
+npx brimgauge uninstall
+```
+
+### Upgrading from Headroom
+Brimgauge was previously named Headroom. Running `install` (or `update`) automatically detects and removes the legacy Headroom plugin folder if one is found.
+
+### Troubleshooting
+- **Node version too old**: Node.js 20.4.0 or higher is required. The installer validates your Node version on launch and reports a clear message if it needs updating.
+- **Plugin not showing up**: Ensure Antigravity Desktop has been completely restarted. Verify that the plugin directory exists in `~/.gemini/config/plugins/brimgauge` (or `.agents/plugins/brimgauge` for project installs).
+- **Editing configuration**: Your configuration file is located directly in the installed plugin folder under `sidecars/brimgauge/brimgauge.config.json`.
 
 ---
 
 ## Configuration (`brimgauge.config.json`)
 
-Located at `sidecars/brimgauge/brimgauge.config.json`:
+Located in the installed plugin folder under `sidecars/brimgauge/brimgauge.config.json`:
 
 | Key | Default | Meaning |
 |---|---|---|
