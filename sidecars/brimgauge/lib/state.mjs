@@ -13,7 +13,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const MAX_TRANSCRIPT_BYTES = 50 * 1024 * 1024; // 50MB
 
 function loadDefaultConfig() {
-  const cfgPath = join(__dirname, '..', 'headroom.config.json');
+  const cfgPath = join(__dirname, '..', 'brimgauge.config.json');
   if (existsSync(cfgPath)) {
     try {
       return JSON.parse(readFileSync(cfgPath, 'utf8'));

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self' data:; connect-src 'self' http: ws:; script-src 'unsafe-inline'; img-src 'self' data:;">
-  <title>Headroom</title>
+  <title>Brimgauge</title>
   <style>
     @font-face {
       font-family: 'Bricolage Grotesque';
@@ -745,7 +745,7 @@
   <!-- Header -->
   <header>
     <div class="brand-wrap" id="brand-wrap" title="Click to copy conversation ID">
-      <div class="brand">Headroom</div>
+      <div class="brand">Brimgauge</div>
       <div class="chat-title" id="chat-title">Loading session...</div>
     </div>
     <div class="header-right">
@@ -817,14 +817,14 @@
 
   <hr class="hairline-rule" />
 
-  <!-- Recent Turns Against Headroom -->
+  <!-- Recent Turns -->
   <div class="section-wrap" id="section-turns">
     <div class="section-header-row">
-      <div class="section-title">Recent turns against your headroom</div>
+      <div class="section-title">Recent turns</div>
     </div>
     <div class="turns-chart-container" id="turns-container">
       <div class="turns-headroom-line" id="turns-headroom-line">
-        <div class="turns-headroom-label tabular" id="turns-headroom-label">headroom: 255k</div>
+        <div class="turns-headroom-label tabular" id="turns-headroom-label">left: 255k</div>
       </div>
       <div id="turns-bars-row" style="display: flex; width: 100%; height: 100%; align-items: flex-end; gap: 8px;"></div>
     </div>
@@ -1348,7 +1348,7 @@
 
         const hrBottom = Math.max(4, Math.round((headroom / maxVal) * chartH));
         turnsHeadroomLine.style.bottom = (hrBottom + 22) + 'px';
-        turnsHeadroomLabel.textContent = `headroom: ${formatCompact(headroom)}`;
+        turnsHeadroomLabel.textContent = `left: ${formatCompact(headroom)}`;
 
         let html = '';
         for (let i = 0; i < turns.length; i++) {

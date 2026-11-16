@@ -10,7 +10,7 @@ import { resolveModel } from '../lib/models.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const htmlPath = join(__dirname, '..', 'index.html');
-const config = JSON.parse(readFileSync(join(__dirname, '..', 'headroom.config.json'), 'utf8'));
+const config = JSON.parse(readFileSync(join(__dirname, '..', 'brimgauge.config.json'), 'utf8'));
 
 test('v4 UI: arc gauge SVG and elements exist with correct semantics', () => {
   const html = readFileSync(htmlPath, 'utf8');
@@ -86,9 +86,9 @@ test('v4 Copy: plain active copy without forbidden phrases or decorations', () =
 });
 
 test('v4 Behavior: title fallback takes only first non-empty line and strips markdown heading', () => {
-  const input = '<USER_REQUEST>\n# Headroom: implementation plan\n\nA context gauge for Antigravity.\n</USER_REQUEST>';
+  const input = '<USER_REQUEST>\n# Brimgauge: implementation plan\n\nA context gauge for Antigravity.\n</USER_REQUEST>';
   const title = cleanTitleText(input);
-  assert.equal(title, 'Headroom: implementation plan');
+  assert.equal(title, 'Brimgauge: implementation plan');
 });
 
 test('v4 Behavior: manual compaction is excluded and learned limit stays ~255,540', () => {

@@ -16,7 +16,7 @@ const fileCache = createFileCache(20);
 const ttlCache = createTtlCache(30000, 20);
 
 function loadConfig() {
-  const cfgPath = join(__dirname, 'headroom.config.json');
+  const cfgPath = join(__dirname, 'brimgauge.config.json');
   if (existsSync(cfgPath)) {
     try {
       return JSON.parse(readFileSync(cfgPath, 'utf8'));
@@ -51,7 +51,7 @@ function loadConfig() {
 
 app.page('/', () => {
   const htmlPath = join(__dirname, 'index.html');
-  const html = existsSync(htmlPath) ? readFileSync(htmlPath, 'utf8') : '<h1>Headroom</h1>';
+  const html = existsSync(htmlPath) ? readFileSync(htmlPath, 'utf8') : '<h1>Brimgauge</h1>';
   return new Response(html, {
     contentType: 'text/html; charset=utf-8',
     headers: {

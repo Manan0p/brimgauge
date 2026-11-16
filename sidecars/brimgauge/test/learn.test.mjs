@@ -8,7 +8,7 @@ import { resolveModel } from '../lib/models.mjs';
 import { learnFromSessions, resolveLearnedLimitForModel } from '../lib/learn.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const config = JSON.parse(readFileSync(join(__dirname, '..', 'headroom.config.json'), 'utf8'));
+const config = JSON.parse(readFileSync(join(__dirname, '..', 'brimgauge.config.json'), 'utf8'));
 
 test('Acceptance Phase 3: sample transcript yields learned limit between 255,363 and 255,716', () => {
   const fixturePath = join(__dirname, 'fixtures', 'sample-session.jsonl');

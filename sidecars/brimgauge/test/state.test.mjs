@@ -7,7 +7,7 @@ import { parseTranscript } from '../lib/parse.mjs';
 import { buildSessionState } from '../lib/state.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const config = JSON.parse(readFileSync(join(__dirname, '..', 'headroom.config.json'), 'utf8'));
+const config = JSON.parse(readFileSync(join(__dirname, '..', 'brimgauge.config.json'), 'utf8'));
 const mockBrainDir = join(__dirname, 'fixtures', 'mock_brain');
 
 test('Acceptance Phase 4: state.mjs yields full state object without transcript text', () => {

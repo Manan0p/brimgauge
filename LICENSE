@@ -1,26 +1,44 @@
-MIT License
+Brimgauge Proprietary Licence
 
-Copyright (c) 2026 Manan Lall
+Copyright (c) 2026 Manan Lall. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Grant of use
+   Permission is granted, free of charge, to any person to install and run
+   Brimgauge (the "Software") for their own personal or internal business use,
+   in unmodified form, as distributed by the copyright holder.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. Restrictions
+   Except as expressly permitted above, you may not:
+   (a) copy, reproduce or redistribute the Software, in whole or in part;
+   (b) modify, adapt, translate or create derivative works of the Software;
+   (c) reverse engineer, decompile or disassemble the Software, or attempt to
+       extract its source code, except to the extent this restriction is
+       prohibited by applicable law;
+   (d) sell, rent, lease, sublicense or otherwise commercialise the Software;
+   (e) publish, host or mirror the Software or any part of it, including on
+       package registries, code hosting sites or extension marketplaces; or
+   (f) remove or alter any copyright or licence notice.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+3. Ownership
+   The Software is licensed, not sold. All rights not expressly granted are
+   reserved by the copyright holder.
 
----
+4. Third-party components
+   The Software embeds subset builds of the Bricolage Grotesque and Atkinson
+   Hyperlegible typefaces, each licensed under the SIL Open Font License,
+   Version 1.1 (http://scripts.sil.org/OFL). Their copyright notices are
+   listed in the README. This licence does not restrict your rights under
+   those font licences.
 
-Contains code derived from `context-lens` (https://github.com/danilofaugusto/context-lens),
-Copyright (c) 2026 danilofaugusto, licensed under the MIT License.
+5. No warranty
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+   WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF
+   OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+6. Termination
+   This licence terminates automatically if you breach any of its terms. On
+   termination you must stop using the Software and delete all copies.

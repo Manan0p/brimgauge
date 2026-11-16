@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 import { resolveModel, stripEffortSuffix } from '../lib/models.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const config = JSON.parse(readFileSync(join(__dirname, '..', 'headroom.config.json'), 'utf8'));
+const config = JSON.parse(readFileSync(join(__dirname, '..', 'brimgauge.config.json'), 'utf8'));
 
 test('stripEffortSuffix removes trailing parentheses', () => {
   assert.equal(stripEffortSuffix('Gemini 3.8 Flash (Medium)'), 'Gemini 3.8 Flash');

@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { cleanTitleText, formatRelativeTime, disambiguateSessionTitles } from '../lib/titles.mjs';
 
 test('cleanTitleText strips XML/HTML tags, takes first non-empty line and strips heading', () => {
-  const raw = '<USER_REQUEST>\n  # Headroom: implementation plan  \n\n  A context gauge for Antigravity.  \n</USER_REQUEST>';
+  const raw = '<USER_REQUEST>\n  # Brimgauge: implementation plan  \n\n  A context gauge for Antigravity.  \n</USER_REQUEST>';
   const title = cleanTitleText(raw);
-  assert.equal(title, 'Headroom: implementation plan');
+  assert.equal(title, 'Brimgauge: implementation plan');
 });
 
 test('cleanTitleText takes only first non-empty line without joining next line', () => {
