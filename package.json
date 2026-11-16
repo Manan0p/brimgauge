@@ -25,6 +25,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "prepack": "npm run build",
+    "pretest": "npm run build",
     "test": "node --test test/*.test.mjs sidecars/brimgauge/test/*.test.mjs"
   },
   "engines": {

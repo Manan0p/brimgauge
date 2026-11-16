@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync, mkdirSync, writeFileSync, readFileSync, symlinkSync } from 'node:fs';
 import path, { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import os from 'node:os';
 
 import {
@@ -13,6 +13,7 @@ import {
   isLegacyHeadroom,
   safeRemoveDir,
   getVersion,
+  isMainModule,
 } from '../bin/brimgauge.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -273,6 +274,62 @@ test('CLI uninstall removes only brimgauge and leaves an unrelated headroom fold
     assert.match(uninstRes.stdout, /Uninstalled Brimgauge from:/);
     assert.ok(!existsSync(brimgaugeDir), 'brimgauge directory must be removed');
     assert.ok(existsSync(headroomDir), 'headroom folder must remain untouched on uninstall');
+  } finally {
+    rmSync(tempDir, { recursive: true, force: true });
+  }
+});
+
+test('isMainModule unit test: resolves real paths accurately', () => {
+  assert.strictEqual(isMainModule(cliPath, fileURLToPath(import.meta.url)), false);
+  const cliMetaUrl = pathToFileURL(cliPath).href;
+  assert.strictEqual(isMainModule(cliPath, cliMetaUrl), true);
+  assert.strictEqual(isMainModule(null, cliMetaUrl), false);
+  assert.strictEqual(isMainModule('non-existent-path-12345', cliMetaUrl), false);
+});
+
+test('CLI executed via symlink runs correctly and isMainModule resolves symlink target', (t) => {
+  const tempDir = mkdtempSync(join(os.tmpdir(), 'brim-symbin-test-'));
+  const symlinkBin = join(tempDir, 'brimgauge-symlink.mjs');
+  const fakeHome = join(tempDir, 'fakehome');
+  mkdirSync(fakeHome, { recursive: true });
+
+  const env = {
+    ...process.env,
+    HOME: fakeHome,
+    USERPROFILE: fakeHome,
+    HOMEDRIVE: fakeHome.split(':')[0] ? fakeHome.split(':')[0] + ':' : '',
+    HOMEPATH: fakeHome.split(':')[1] || fakeHome,
+  };
+
+  try {
+    try {
+      symlinkSync(cliPath, symlinkBin, 'file');
+    } catch (err) {
+      if (err.code === 'EPERM' || err.code === 'EACCES') {
+        t.skip('File symlink creation is not permitted on this environment (e.g. Windows non-developer mode)');
+        return;
+      }
+      throw err;
+    }
+
+    // 1. Run `node <symlink> --version`
+    const verRes = spawnSync(process.execPath, [symlinkBin, '--version'], {
+      env,
+      encoding: 'utf8',
+    });
+    assert.strictEqual(verRes.status, 0, `Symlink --version failed: ${verRes.stderr}`);
+    assert.strictEqual(verRes.stdout.trim(), getVersion());
+
+    // 2. Run `node <symlink> install` with fake HOME
+    const instRes = spawnSync(process.execPath, [symlinkBin, 'install'], {
+      env,
+      encoding: 'utf8',
+    });
+    assert.strictEqual(instRes.status, 0, `Symlink install failed: ${instRes.stderr}`);
+    const installedPlugin = join(fakeHome, '.gemini', 'config', 'plugins', 'brimgauge');
+    assert.ok(existsSync(join(installedPlugin, 'plugin.json')), 'plugin.json must exist in installed dir');
+    assert.ok(existsSync(join(installedPlugin, 'sidecars', 'brimgauge', 'server.mjs')), 'bundled server.mjs must exist');
+    assert.ok(existsSync(join(installedPlugin, 'sidecars', 'brimgauge', 'index.html')), 'minified index.html must exist');
   } finally {
     rmSync(tempDir, { recursive: true, force: true });
   }

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { existsSync, rmSync, cpSync, readFileSync, writeFileSync, mkdirSync, lstatSync, unlinkSync } from 'node:fs';
+import { existsSync, rmSync, cpSync, readFileSync, writeFileSync, mkdirSync, lstatSync, unlinkSync, realpathSync } from 'node:fs';
 import path, { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { homedir } from 'node:os';
@@ -272,10 +272,15 @@ export function runCli(args = process.argv.slice(2), options = {}) {
   }
 }
 
-export function isMainModule() {
-  if (!process.argv[1]) return false;
+export function isMainModule(argvPath = process.argv[1], metaUrl = import.meta.url) {
+  if (!argvPath || !metaUrl) return false;
   try {
-    return import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+    const realArgv = realpathSync(path.resolve(argvPath));
+    const realMeta = realpathSync(fileURLToPath(metaUrl));
+    if (process.platform === 'win32') {
+      return realArgv.toLowerCase() === realMeta.toLowerCase();
+    }
+    return realArgv === realMeta;
   } catch {
     return false;
   }
